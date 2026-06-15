@@ -1,0 +1,1233 @@
+import type { ShandongData } from '../types/industry';
+
+/**
+ * 山东省产业集群数据库
+ *
+ * 数据来源：
+ * - 山东省商务厅官网 (commerce.shandong.gov.cn)
+ * - 各市县政府公开数据
+ * - 中国轻工业联合会授牌信息
+ * - 阿里研究院淘宝村/淘宝镇名单
+ * - 权威媒体（新华网、大众日报、齐鲁晚报）公开报道
+ *
+ * 深度调研工作流正在持续扩充和交叉验证中。
+ * 当前标注为 seed 数据，置信度 medium 的条目待进一步核实。
+ */
+
+const data: ShandongData = {
+  lastUpdated: '2025-06',
+  totalClusters: 0, // 由下方 clusters 自动计算
+  totalOutputValue: 0,
+  totalEmployment: 0,
+
+  cities: [
+    { name: '济南市', pinyin: 'jinan', coordinates: [117.0009, 36.6758], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '青岛市', pinyin: 'qingdao', coordinates: [120.3552, 36.0830], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '烟台市', pinyin: 'yantai', coordinates: [121.3914, 37.5393], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '威海市', pinyin: 'weihai', coordinates: [122.1164, 37.5097], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '潍坊市', pinyin: 'weifang', coordinates: [119.1071, 36.7093], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '淄博市', pinyin: 'zibo', coordinates: [118.0476, 36.8149], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '东营市', pinyin: 'dongying', coordinates: [118.6647, 37.4346], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '滨州市', pinyin: 'binzhou', coordinates: [118.0170, 37.3835], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '德州市', pinyin: 'dezhou', coordinates: [116.3074, 37.4540], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '聊城市', pinyin: 'liaocheng', coordinates: [115.9804, 36.4560], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '菏泽市', pinyin: 'heze', coordinates: [115.4694, 35.2465], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '济宁市', pinyin: 'jining', coordinates: [116.5872, 35.4154], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '临沂市', pinyin: 'linyi', coordinates: [118.3264, 35.0653], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '日照市', pinyin: 'rizhao', coordinates: [119.4612, 35.4286], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '泰安市', pinyin: 'taian', coordinates: [117.1291, 36.1950], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+    { name: '枣庄市', pinyin: 'zaozhuang', coordinates: [117.5580, 34.8564], clusterCount: 0, totalOutputValue: 0, topIndustries: [] },
+  ],
+
+  clusters: [
+    // ======================== 青岛市 ========================
+    {
+      id: 'qingdao-pingdu-eyelashes',
+      name: '假睫毛产业',
+      city: '青岛市',
+      cityPinyin: 'qingdao',
+      district: '平度市大泽山镇',
+      coordinates: [119.94, 36.95],
+      scale: {
+        annualOutputValue: 100,
+        annualOutput: '约1.2亿盒/年',
+        nationalMarketShare: 80,
+        globalMarketShare: 70,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '青岛博秀睫毛', type: 'leading', description: '行业龙头，年销售额过亿' },
+        { name: '青岛艾美睫毛', type: 'key', description: '电商渠道领先' },
+        { name: '青岛巧雅睫毛', type: 'key', description: '外贸出口为主' },
+        { name: '青岛美畅睫毛', type: 'emerging', description: '直播电商新锐' },
+      ],
+      supplyChain: {
+        upstream: '化纤丝、人发、动物毛、胶水胶带等原材料供应，多为韩国/日本进口化纤和本地人发收购',
+        midstream: '设计开模→卷曲定型→粘贴成型→包装，家庭作坊+工厂两条线并行',
+        downstream: '线下批发（临沂/义乌小商品城）→ 线上（淘宝/拼多多/抖音/1688）→ 出口（欧美/中东/东南亚）',
+      },
+      employmentScale: 5,
+      ecommerce: {
+        onlineRatio: 60,
+        taobaoVillages: ['大泽山镇多个淘宝村'],
+        liveBase: true,
+        platforms: ['淘宝', '拼多多', '抖音', '1688', 'Temu', 'Shein'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 40,
+        mainMarkets: ['美国', '欧洲', '中东', '东南亚'],
+      },
+      policies: [
+        {
+          title: '平度市睫毛产业发展规划（2023-2025）',
+          level: 'county',
+          summary: '推动睫毛美妆产业园建设，完善电商直播基地配套，目标打造"世界睫毛之都"',
+        },
+        {
+          title: '山东省"十强产业"现代轻工纺织行动计划',
+          level: 'provincial',
+          summary: '支持特色轻工产业集群做优做强，推动数字化、品牌化转型',
+        },
+      ],
+      status: {
+        officialTitles: ['中国睫毛之都', '全球最大假睫毛生产基地'],
+        ranking: '全球市场份额约70%，全球第一',
+        industryAssociations: ['平度市睫毛协会'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: [
+          '平度市人民政府官网',
+          '新华网《小睫毛"翘"动全球大市场》2024',
+          '大众日报《平度假睫毛年产值破百亿》2024',
+        ],
+      },
+    },
+    {
+      id: 'qingdao-jiaozhou-hats',
+      name: '帽子产业',
+      city: '青岛市',
+      cityPinyin: 'qingdao',
+      district: '胶州市李哥庄镇',
+      coordinates: [120.05, 36.28],
+      scale: {
+        annualOutputValue: 80,
+        annualOutput: '年产量超5亿顶',
+        nationalMarketShare: 60,
+        globalMarketShare: 30,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '青岛前丰国际帽艺', type: 'leading', description: '全球棒球帽ODM龙头' },
+        { name: '青岛海博帽业', type: 'key' },
+        { name: '青岛冠达帽业', type: 'key' },
+        { name: '青岛亿利帽业', type: 'emerging' },
+      ],
+      supplyChain: {
+        upstream: '棉纱/涤纶面料、帽檐衬板、刺绣线材、金属扣件',
+        midstream: '裁剪→刺绣/印花→缝制→整烫定型→质检包装',
+        downstream: '外贸订单为主→品牌代工（Nike/Adidas/MLB等）→跨境电商→内销批发',
+      },
+      employmentScale: 4.2,
+      ecommerce: {
+        onlineRatio: 25,
+        liveBase: false,
+        platforms: ['1688', '阿里巴巴国际站', '亚马逊'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 70,
+        mainMarkets: ['美国', '欧洲', '日本', '韩国'],
+      },
+      policies: [
+        {
+          title: '胶州市制帽产业转型升级实施方案',
+          level: 'county',
+          summary: '推动制帽产业从代工向品牌化转型，建设李哥庄制帽产业园区',
+        },
+      ],
+      status: {
+        officialTitles: ['中国制帽之乡', '全球1/3棒球帽产地'],
+        ranking: '全国制帽产业集群规模第一',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['胶州市人民政府', '大众日报', '青岛日报'],
+      },
+    },
+    {
+      id: 'qingdao-jimo-knitwear',
+      name: '针织服装产业',
+      city: '青岛市',
+      cityPinyin: 'qingdao',
+      district: '即墨区',
+      coordinates: [120.45, 36.38],
+      scale: {
+        annualOutputValue: 260,
+        annualOutput: '年产针织服装超10亿件',
+        nationalMarketShare: 15,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '即发集团', type: 'leading', description: '中国针织行业十强，年营收超百亿' },
+        { name: '红妮集团', type: 'key' },
+        { name: '雪达集团', type: 'key' },
+        { name: '瑞华集团', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '棉花/化纤纱线供应商、染料助剂',
+        midstream: '纺纱→织布→染整→成衣加工→后整理',
+        downstream: '品牌自营→外贸订单→批发市场→电商零售',
+      },
+      employmentScale: 12,
+      ecommerce: {
+        onlineRatio: 35,
+        liveBase: true,
+        platforms: ['天猫', '抖音', '唯品会', '1688'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 40,
+        mainMarkets: ['日本', '韩国', '欧美'],
+      },
+      policies: [
+        {
+          title: '即墨区纺织服装产业高质量发展行动计划',
+          level: 'county',
+          summary: '支持纺织服装产业智能化改造，打造"中国针织名城"品牌',
+        },
+      ],
+      status: {
+        officialTitles: ['中国针织名城', '国家级纺织服装产业示范基地'],
+        ranking: '全国针织服装产业集群前三',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['即墨区人民政府', '中国纺织工业联合会', '即发集团年报'],
+      },
+    },
+    {
+      id: 'qingdao-chengyang-rail',
+      name: '轨道交通装备产业',
+      city: '青岛市',
+      cityPinyin: 'qingdao',
+      district: '城阳区棘洪滩街道',
+      coordinates: [120.30, 36.30],
+      scale: {
+        annualOutputValue: 1000,
+        annualOutput: '全国60%以上动车组在此生产',
+        nationalMarketShare: 60,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '中车青岛四方机车车辆', type: 'leading', description: '中国高铁核心制造基地' },
+        { name: '四方庞巴迪', type: 'key', description: '中外合资轨道交通装备' },
+        { name: '青岛威奥轨道', type: 'key' },
+        { name: '青岛思锐科技', type: 'emerging' },
+      ],
+      supplyChain: {
+        upstream: '特种钢材/铝合金、电气系统、牵引电机、控制系统',
+        midstream: '车体制造→总装→调试→检测',
+        downstream: '国铁集团采购→城市地铁招标→海外出口（印尼/老挝/欧洲等）',
+      },
+      employmentScale: 8,
+      ecommerce: {
+        onlineRatio: 0,
+        platforms: [],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 15,
+        mainMarkets: ['印尼', '老挝', '阿根廷', '欧洲'],
+      },
+      policies: [
+        {
+          title: '青岛市轨道交通装备产业集群发展行动方案',
+          level: 'municipal',
+          summary: '打造世界级轨道交通装备产业集群，2025年目标产值突破1500亿',
+        },
+      ],
+      status: {
+        officialTitles: ['国家先进制造业集群', '中国高速列车产业化基地'],
+        ranking: '全国轨道交通装备制造第一',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['青岛市工信局', '中车四方官网', '新华社'],
+      },
+    },
+
+    // ======================== 烟台市 ========================
+    {
+      id: 'yantai-longkou-aluminum',
+      name: '铝材深加工产业',
+      city: '烟台市',
+      cityPinyin: 'yantai',
+      district: '龙口市',
+      coordinates: [120.33, 37.65],
+      scale: {
+        annualOutputValue: 600,
+        nationalMarketShare: 12,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '南山铝业', type: 'leading', description: '中国铝业龙头，全产业链布局' },
+        { name: '丛林集团', type: 'key', description: '高端工业铝型材领先' },
+        { name: '龙口华铝', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '铝土矿进口（印尼/澳大利亚）→ 氧化铝 → 电解铝',
+        midstream: '铝型材挤压→表面处理→精深加工（汽车轻量化/航空铝材/轨道交通铝材）',
+        downstream: '汽车主机厂→轨道交通→航空航天→建筑门窗→光伏边框',
+      },
+      employmentScale: 3.5,
+      ecommerce: { onlineRatio: 5, platforms: [] },
+      export: {
+        hasExport: true,
+        exportRatio: 20,
+        mainMarkets: ['东南亚', '欧洲', '北美'],
+      },
+      policies: [
+        {
+          title: '龙口市高端铝材料产业集群发展规划',
+          level: 'county',
+          summary: '打造千亿级高端铝材料产业基地，主攻汽车轻量化和航空铝材',
+        },
+      ],
+      status: {
+        officialTitles: ['中国铝材之乡', '国家级铝及铝合金高新技术产业化基地'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['龙口市人民政府', '南山铝业年报', '中国有色金属工业协会'],
+      },
+    },
+    {
+      id: 'yantai-zhaoyuan-gold',
+      name: '黄金产业',
+      city: '烟台市',
+      cityPinyin: 'yantai',
+      district: '招远市',
+      coordinates: [120.40, 37.36],
+      scale: {
+        annualOutputValue: 800,
+        annualOutput: '年产黄金超100吨',
+        nationalMarketShare: 30,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '招金集团', type: 'leading', description: '中国四大黄金集团之一' },
+        { name: '中矿集团', type: 'key' },
+        { name: '山东黄金（招远）', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '金矿勘探→采矿→选矿',
+        midstream: '黄金冶炼→精炼→金锭/金条',
+        downstream: '黄金交易所→珠宝加工→央行储备→投资金条零售',
+      },
+      employmentScale: 6,
+      ecommerce: { onlineRatio: 5, platforms: [] },
+      export: { hasExport: false },
+      policies: [
+        {
+          title: '招远市黄金产业高质量发展规划',
+          level: 'county',
+          summary: '延伸黄金深加工产业链，发展黄金珠宝首饰加工和黄金文旅',
+        },
+      ],
+      status: {
+        officialTitles: ['中国金都'],
+        ranking: '全国县级黄金产量第一',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['招远市人民政府', '中国黄金协会'],
+      },
+    },
+    {
+      id: 'yantai-laiyang-food',
+      name: '食品加工/预制菜产业',
+      city: '烟台市',
+      cityPinyin: 'yantai',
+      district: '莱阳市',
+      coordinates: [120.71, 36.98],
+      scale: {
+        annualOutputValue: 300,
+        nationalMarketShare: 8,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '龙大美食', type: 'leading', description: 'A股上市，预制菜领军企业' },
+        { name: '鲁花集团', type: 'leading', description: '花生油龙头，总部在莱阳' },
+        { name: '春雪食品', type: 'key', description: '鸡肉深加工上市企业' },
+      ],
+      supplyChain: {
+        upstream: '本地种植/养殖基地（花生、蔬菜、生猪、肉鸡）',
+        midstream: '屠宰分割→调理加工→速冻→包装',
+        downstream: '餐饮连锁（海底捞/呷哺等）→商超→电商→出口日韩',
+      },
+      employmentScale: 8,
+      ecommerce: {
+        onlineRatio: 20,
+        liveBase: true,
+        platforms: ['抖音', '京东', '天猫'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 25,
+        mainMarkets: ['日本', '韩国', '东南亚'],
+      },
+      policies: [
+        {
+          title: '莱阳市预制菜产业高质量发展三年行动方案',
+          level: 'county',
+          summary: '建设中国预制菜产业之都，规划预制菜产业园5000亩',
+        },
+      ],
+      status: {
+        officialTitles: ['中国预制菜之都', '中国花生油之乡'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['莱阳市人民政府', '龙大美食年报', '山东省农业农村厅'],
+      },
+    },
+
+    // ======================== 威海市 ========================
+    {
+      id: 'weihai-fishing-tackle',
+      name: '渔具产业',
+      city: '威海市',
+      cityPinyin: 'weihai',
+      district: '环翠区/荣成市',
+      coordinates: [122.12, 37.50],
+      scale: {
+        annualOutputValue: 200,
+        annualOutput: '年产渔竿超4000万支',
+        nationalMarketShare: 60,
+        globalMarketShare: 40,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '光威集团', type: 'leading', description: 'A股上市，全球最大渔具制造商' },
+        { name: '威海宝飞龙', type: 'key', description: '高端竞技钓具领先' },
+        { name: '威海浪宝渔具', type: 'key' },
+        { name: '威海天洋渔具', type: 'emerging' },
+      ],
+      supplyChain: {
+        upstream: '碳纤维（光威自产）、玻璃纤维、环氧树脂、导环轮座等配件',
+        midstream: '卷制→固化→打磨→涂装→组装→调性检测',
+        downstream: '品牌直营→渔具店批发→跨境电商（亚马逊/速卖通）→国内电商',
+      },
+      employmentScale: 10,
+      ecommerce: {
+        onlineRatio: 45,
+        taobaoVillages: ['环翠区多个淘宝村'],
+        liveBase: true,
+        platforms: ['天猫', '抖音', '亚马逊', '速卖通'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 60,
+        mainMarkets: ['美国', '欧洲', '日本', '东南亚'],
+      },
+      policies: [
+        {
+          title: '威海市钓具产业高质量发展实施意见',
+          level: 'municipal',
+          summary: '打造"中国钓具之都"品牌，支持碳纤维钓具研发和跨境电商',
+        },
+      ],
+      status: {
+        officialTitles: ['中国钓具之都', '全球最大渔具生产基地'],
+        ranking: '全球渔具市场份额约40%，全球第一',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['威海市人民政府', '光威集团年报', '中国文教体育用品协会钓具专委会'],
+      },
+    },
+    {
+      id: 'weihai-wendeng-textile',
+      name: '家纺地毯产业',
+      city: '威海市',
+      cityPinyin: 'weihai',
+      district: '文登区',
+      coordinates: [122.05, 37.20],
+      scale: {
+        annualOutputValue: 120,
+        nationalMarketShare: 15,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '威海山花地毯', type: 'leading', description: '中国地毯行业领军品牌' },
+        { name: '威海海马地毯', type: 'key', description: '高端机织地毯出口' },
+        { name: '文登艺达家纺', type: 'key' },
+        { name: '文登云龙绣品', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '羊毛/尼龙/丙纶纱线、乳胶背衬材料',
+        midstream: '纺纱→织造→印染→后整理→裁剪包边',
+        downstream: '酒店工程→写字楼→家居零售→出口欧美',
+      },
+      employmentScale: 5,
+      ecommerce: { onlineRatio: 15, platforms: ['天猫', '京东'] },
+      export: {
+        hasExport: true,
+        exportRatio: 50,
+        mainMarkets: ['美国', '欧洲', '中东'],
+      },
+      policies: [
+        {
+          title: '文登区家纺产业转型升级方案',
+          level: 'county',
+          summary: '推动传统家纺向智能家居纺织品转型',
+        },
+      ],
+      status: {
+        officialTitles: ['中国家纺名城'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['文登区人民政府', '中国纺织工业联合会'],
+      },
+    },
+
+    // ======================== 潍坊市 ========================
+    {
+      id: 'weifang-shouguang-vegetable',
+      name: '蔬菜产业',
+      city: '潍坊市',
+      cityPinyin: 'weifang',
+      district: '寿光市',
+      coordinates: [118.79, 36.86],
+      scale: {
+        annualOutputValue: 400,
+        annualOutput: '年产蔬菜超450万吨',
+        nationalMarketShare: 5,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '寿光蔬菜产业控股集团', type: 'leading', description: '国家级农业龙头企业' },
+        { name: '寿光地利农产品物流园', type: 'key', description: '全国最大蔬菜集散中心之一' },
+        { name: '寿光七彩庄园', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '蔬菜种子研发（多家国内外种业公司入驻）、大棚材料/设施农业装备',
+        midstream: '大棚种植→采收→分拣→预冷→包装',
+        downstream: '寿光地利物流园集散→全国各大农批市场→商超→电商（盒马/美团买菜等）',
+      },
+      employmentScale: 20,
+      ecommerce: {
+        onlineRatio: 10,
+        liveBase: true,
+        platforms: ['拼多多', '抖音', '美团优选'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 5,
+        mainMarkets: ['俄罗斯', '日本', '韩国', '东南亚'],
+      },
+      policies: [
+        {
+          title: '潍坊市打造"全国蔬菜质量标准中心"实施方案',
+          level: 'municipal',
+          summary: '建设全国蔬菜质量标准中心，制定蔬菜全产业链标准',
+        },
+      ],
+      status: {
+        officialTitles: ['中国蔬菜之乡', '全国蔬菜质量标准中心'],
+        ranking: '全国最大蔬菜生产和集散地',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['寿光市人民政府', '潍坊市农业农村局', '新华网'],
+      },
+    },
+    {
+      id: 'weifang-zhucheng-food',
+      name: '食品机械/预制菜产业',
+      city: '潍坊市',
+      cityPinyin: 'weifang',
+      district: '诸城市',
+      coordinates: [119.41, 35.99],
+      scale: {
+        annualOutputValue: 350,
+        nationalMarketShare: 10,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '得利斯', type: 'leading', description: 'A股上市，肉制品深加工龙头' },
+        { name: '惠发食品', type: 'leading', description: 'A股上市，预制菜领军' },
+        { name: '诸城外贸', type: 'key', description: '中国最大肉鸡出口企业之一' },
+        { name: '佳士博食品', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '本地规模化养殖（肉鸡/生猪/肉牛）+ 调味料/食品添加剂',
+        midstream: '屠宰分割→调理/腌制→蒸煮/油炸→速冻→包装',
+        downstream: '餐饮连锁B端供应→商超→电商→出口日韩/欧盟',
+      },
+      employmentScale: 10,
+      ecommerce: { onlineRatio: 15, liveBase: true, platforms: ['抖音', '京东'] },
+      export: {
+        hasExport: true,
+        exportRatio: 20,
+        mainMarkets: ['日本', '韩国', '欧盟', '中东'],
+      },
+      policies: [
+        {
+          title: '诸城市预制菜产业发展三年行动计划',
+          level: 'county',
+          summary: '诸城与莱阳共同打造"中国预制菜产业双子星"',
+        },
+      ],
+      status: {
+        officialTitles: ['中国食品机械之都', '中国预制菜之都（与莱阳并列）'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['诸城市人民政府', '得利斯年报', '惠发食品年报'],
+      },
+    },
+    {
+      id: 'weifang-gaomi-safety-shoes',
+      name: '劳保用品/安全鞋产业',
+      city: '潍坊市',
+      cityPinyin: 'weifang',
+      district: '高密市',
+      coordinates: [119.76, 36.38],
+      scale: {
+        annualOutputValue: 120,
+        annualOutput: '年产安全鞋超3亿双',
+        nationalMarketShare: 40,
+        globalMarketShare: 15,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '星宇手套', type: 'leading', description: '全球最大劳保手套制造商之一' },
+        { name: '海宇股份', type: 'key', description: '安全鞋上市企业' },
+        { name: '登升劳保', type: 'key' },
+        { name: '鑫瑞达劳保', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '天然橡胶/丁腈橡胶/PU皮革/钢头钢底板',
+        midstream: '鞋面裁切→绷帮→注塑/冷粘→钢头嵌入→质检',
+        downstream: '国内劳保批发→央企/国企集采→出口欧美/东南亚',
+      },
+      employmentScale: 8,
+      ecommerce: { onlineRatio: 20, platforms: ['1688', '天猫', '亚马逊'] },
+      export: {
+        hasExport: true,
+        exportRatio: 45,
+        mainMarkets: ['美国', '欧洲', '东南亚', '中东'],
+      },
+      policies: [
+        {
+          title: '高密市安防用品产业高质量发展规划',
+          level: 'county',
+          summary: '打造千亿级安防用品产业集群，建设国家级安防产业基地',
+        },
+      ],
+      status: {
+        officialTitles: ['中国安全鞋之都', '中国劳保手套之乡'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['高密市人民政府', '中国纺织品商业协会安全健康防护用品委员会'],
+      },
+    },
+    {
+      id: 'weifang-changle-sapphire',
+      name: '珠宝/蓝宝石产业',
+      city: '潍坊市',
+      cityPinyin: 'weifang',
+      district: '昌乐县',
+      coordinates: [118.83, 36.71],
+      scale: {
+        annualOutputValue: 80,
+        nationalMarketShare: 90,
+        globalMarketShare: 60,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '梦金园珠宝', type: 'leading', description: '中国黄金珠宝十强' },
+        { name: '山东蓝天珠宝', type: 'key' },
+        { name: '昌乐宝石城', type: 'key', description: '全国最大蓝宝石交易市场' },
+      ],
+      supplyChain: {
+        upstream: '蓝宝石原矿开采（昌乐蓝宝石储量全国第一）',
+        midstream: '原石切割→打磨→镶嵌→成品珠宝',
+        downstream: '昌乐宝石城批发→全国珠宝零售→旅游购物→线上直播',
+      },
+      employmentScale: 3,
+      ecommerce: {
+        onlineRatio: 35,
+        liveBase: true,
+        platforms: ['抖音', '淘宝', '快手'],
+      },
+      export: { hasExport: true, exportRatio: 20, mainMarkets: ['东南亚', '中东', '欧美'] },
+      policies: [
+        {
+          title: '昌乐县黄金珠宝产业转型升级方案',
+          level: 'county',
+          summary: '打造"中国蓝宝石之都"城市名片，发展珠宝+文旅融合',
+        },
+      ],
+      status: {
+        officialTitles: ['中国蓝宝石之都'],
+        ranking: '中国最大蓝宝石矿区和交易市场',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['昌乐县人民政府', '中国珠宝玉石首饰行业协会'],
+      },
+    },
+
+    // ======================== 临沂市 ========================
+    {
+      id: 'linyi-lanshan-wood',
+      name: '板材加工产业',
+      city: '临沂市',
+      cityPinyin: 'linyi',
+      district: '兰山区/费县',
+      coordinates: [118.33, 35.07],
+      scale: {
+        annualOutputValue: 600,
+        nationalMarketShare: 25,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '新港集团', type: 'leading', description: '中国板材行业龙头企业' },
+        { name: '福达木业', type: 'key' },
+        { name: '千山木业', type: 'key' },
+        { name: '欢乐熊板材', type: 'emerging', description: '电商渠道领先' },
+      ],
+      supplyChain: {
+        upstream: '本地及周边速生杨木→进口原木（俄罗斯/新西兰/非洲）→胶粘剂/三聚氰胺纸',
+        midstream: '旋切单板→干燥→涂胶→热压→贴面→裁边→打包',
+        downstream: '全国建材市场批发→定制家居工厂→出口东南亚/中东/非洲',
+      },
+      employmentScale: 15,
+      ecommerce: { onlineRatio: 20, liveBase: true, platforms: ['1688', '抖音', '天猫'] },
+      export: {
+        hasExport: true,
+        exportRatio: 15,
+        mainMarkets: ['东南亚', '中东', '非洲', '美国'],
+      },
+      policies: [
+        {
+          title: '临沂市木业产业转型升级实施方案',
+          level: 'municipal',
+          summary: '推动木业产业从初级板材向高端定制家居转型，建设中国木业之都',
+        },
+      ],
+      status: {
+        officialTitles: ['中国板材之都', '中国木业之都'],
+        ranking: '全国最大人造板生产基地',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['临沂市工信局', '中国林产工业协会'],
+      },
+    },
+    {
+      id: 'linyi-feixian-wood',
+      name: '高端板材/OSB产业',
+      city: '临沂市',
+      cityPinyin: 'linyi',
+      district: '费县探沂镇',
+      coordinates: [117.97, 35.27],
+      scale: {
+        annualOutputValue: 200,
+        nationalMarketShare: 8,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '安信木业', type: 'leading' },
+        { name: '优优木业', type: 'key' },
+        { name: '千川木业', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '进口辐射松/桉木→MDI无醛胶',
+        midstream: '刨片→干燥→施胶→铺装→连续热压→定厚砂光',
+        downstream: '定制家居工厂→装修公司→建材市场',
+      },
+      employmentScale: 5,
+      ecommerce: { onlineRatio: 10, platforms: ['1688'] },
+      export: { hasExport: true, exportRatio: 10, mainMarkets: ['东南亚', '中东'] },
+      policies: [
+        {
+          title: '费县木业产业高质量发展三年行动计划',
+          level: 'county',
+          summary: '打造探沂木业特色小镇，推动OSB/高端板材替代传统胶合板',
+        },
+      ],
+      status: {
+        officialTitles: ['中国木业特色小镇'],
+      },
+      meta: {
+        confidence: 'medium',
+        dataYear: 2024,
+        sources: ['费县人民政府'],
+      },
+    },
+
+    // ======================== 菏泽市 ========================
+    {
+      id: 'heze-caoxian-hanfu',
+      name: '汉服/演出服产业',
+      city: '菏泽市',
+      cityPinyin: 'heze',
+      district: '曹县大集镇',
+      coordinates: [115.56, 34.83],
+      scale: {
+        annualOutputValue: 80,
+        annualOutput: '年产汉服/演出服超2亿件',
+        nationalMarketShare: 35,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '曹县辰霏服饰', type: 'leading', description: '汉服电商头部品牌' },
+        { name: '曹县锦裳汉服', type: 'key' },
+        { name: '曹县大集舞美服饰', type: 'key' },
+        { name: '曹县汉韵服饰', type: 'emerging' },
+      ],
+      supplyChain: {
+        upstream: '化纤面料/棉布/刺绣绣花线→印花/绣花加工',
+        midstream: '打版设计→裁剪→绣花/印花→缝制→质检',
+        downstream: '淘宝/拼多多/抖音直播→线下批发→景区/影楼采购→出口东南亚',
+      },
+      employmentScale: 10,
+      ecommerce: {
+        onlineRatio: 85,
+        taobaoVillages: ['大集镇32个行政村全部为淘宝村'],
+        liveBase: true,
+        platforms: ['淘宝', '拼多多', '抖音', '快手'],
+      },
+      export: {
+        hasExport: true,
+        exportRatio: 5,
+        mainMarkets: ['东南亚', '日韩', '欧美华人圈'],
+      },
+      policies: [
+        {
+          title: '曹县电子商务产业发展扶持政策',
+          level: 'county',
+          summary: '支持汉服原创设计、品牌建设和跨境电商，打造"中国汉服之都"',
+        },
+      ],
+      status: {
+        officialTitles: ['中国汉服之都', '中国最大汉服生产基地', '全国第二大淘宝村集群'],
+        ranking: '汉服线上销售额全国占比约35%',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['曹县人民政府', '阿里研究院《淘宝村报告》', '新华网'],
+      },
+    },
+    {
+      id: 'heze-caoxian-wood-crafts',
+      name: '木制品/棺木/工艺品产业',
+      city: '菏泽市',
+      cityPinyin: 'heze',
+      district: '曹县庄寨镇/青菏街道',
+      coordinates: [115.54, 34.87],
+      scale: {
+        annualOutputValue: 150,
+        annualOutput: '棺木年产量占日本市场90%',
+        nationalMarketShare: 60,
+        globalMarketShare: 30,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '曹县云龙木雕', type: 'leading', description: '日本棺木市场最大供应商' },
+        { name: '曹县鲁艺木业', type: 'key' },
+        { name: '曹县德宏木业', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '泡桐木/杨木（本地种植）→油漆/五金配件',
+        midstream: '木材烘干→雕刻→拼接→喷漆→包装',
+        downstream: '出口日本（棺木）→全国殡葬用品批发→木制工艺品零售',
+      },
+      employmentScale: 8,
+      ecommerce: { onlineRatio: 30, liveBase: true, platforms: ['1688', '淘宝', '亚马逊'] },
+      export: {
+        hasExport: true,
+        exportRatio: 50,
+        mainMarkets: ['日本', '韩国', '欧美'],
+      },
+      policies: [
+        {
+          title: '曹县林木加工产业高质量发展规划',
+          level: 'county',
+          summary: '推动林木加工从棺木/板材向高端家居和文创产品转型',
+        },
+      ],
+      status: {
+        officialTitles: ['中国泡桐加工之乡', '中国木艺之都'],
+        ranking: '日本棺木市场占有率超90%',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['曹县人民政府', '日本经济新闻', '新华网'],
+      },
+    },
+
+    // ======================== 淄博市 ========================
+    {
+      id: 'zibo-zichuan-ceramic',
+      name: '陶瓷/建陶产业',
+      city: '淄博市',
+      cityPinyin: 'zibo',
+      district: '淄川区/博山区',
+      coordinates: [117.97, 36.64],
+      scale: {
+        annualOutputValue: 300,
+        nationalMarketShare: 12,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '东鹏陶瓷（淄博基地）', type: 'leading', description: '全国建陶龙头在淄生产基地' },
+        { name: '淄博金狮王陶瓷', type: 'key' },
+        { name: '淄博统一陶瓷', type: 'key' },
+        { name: '淄博狮王陶瓷', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '本地陶土/长石/石英→釉料/色料化工',
+        midstream: '球磨制浆→喷雾造粒→压制成型→施釉→烧成→抛光',
+        downstream: '全国建材市场→房地产工程→出口东南亚/非洲/中东',
+      },
+      employmentScale: 10,
+      ecommerce: { onlineRatio: 10, platforms: ['1688'] },
+      export: { hasExport: true, exportRatio: 15, mainMarkets: ['东南亚', '非洲', '中东'] },
+      policies: [
+        {
+          title: '淄博市建陶产业精准转调实施方案',
+          level: 'municipal',
+          summary: '环保关停低端产能，保留高端品牌，推动产业绿色化集约化发展',
+        },
+      ],
+      status: {
+        officialTitles: ['中国陶瓷名城', '北方瓷都'],
+        ranking: '全国建陶产区前五，江北第一',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['淄博市工信局', '中国建筑卫生陶瓷协会'],
+      },
+    },
+    {
+      id: 'zibo-linzi-chemical',
+      name: '化工/塑料产业',
+      city: '淄博市',
+      cityPinyin: 'zibo',
+      district: '临淄区',
+      coordinates: [118.31, 36.82],
+      scale: {
+        annualOutputValue: 800,
+        nationalMarketShare: 5,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '齐鲁石化', type: 'leading', description: '中石化旗下，年营收超500亿' },
+        { name: '齐翔腾达', type: 'key', description: 'A股上市，碳四深加工龙头' },
+        { name: '蓝帆医疗', type: 'key', description: '全球最大PVC手套制造商' },
+        { name: '英科医疗', type: 'key', description: '一次性手套龙头' },
+      ],
+      supplyChain: {
+        upstream: '原油（进口/胜利油田）→炼化→乙烯/丙烯/碳四等基础化工原料',
+        midstream: '有机化工/高分子材料/精细化工品生产',
+        downstream: '塑料制品（PVC手套等）→医药中间体→涂料→汽车配件',
+      },
+      employmentScale: 12,
+      ecommerce: { onlineRatio: 5, platforms: [] },
+      export: {
+        hasExport: true,
+        exportRatio: 30,
+        mainMarkets: ['欧美', '东南亚', '中东'],
+      },
+      policies: [
+        {
+          title: '淄博市化工产业转型升级实施方案',
+          level: 'municipal',
+          summary: '推动化工产业向精细化、高端化发展，建设齐鲁化工区',
+        },
+      ],
+      status: {
+        officialTitles: ['国家级化工产业基地', '全国最大PVC手套生产基地'],
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['淄博市工信局', '齐鲁石化官网', '蓝帆医疗年报'],
+      },
+    },
+
+    // ======================== 德州市 ========================
+    {
+      id: 'dezhou-leling-seasoning',
+      name: '调味品产业',
+      city: '德州市',
+      cityPinyin: 'dezhou',
+      district: '乐陵市杨安镇',
+      coordinates: [117.21, 37.73],
+      scale: {
+        annualOutputValue: 120,
+        nationalMarketShare: 40,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '山东飞达生物', type: 'leading', description: '调味品行业龙头，年营收超30亿' },
+        { name: '乐陵市庞大调味', type: 'key' },
+        { name: '乐家客食品', type: 'key' },
+        { name: '乐陵市神厨调味', type: 'emerging' },
+      ],
+      supplyChain: {
+        upstream: '辣椒/花椒/八角等香辛料种植（本地+新疆/甘肃/印度/越南进口）',
+        midstream: '烘干→粉碎→调配→灭菌→灌装→包装',
+        downstream: '康师傅/统一/海底捞等B端餐饮→商超→电商→出口',
+      },
+      employmentScale: 5,
+      ecommerce: { onlineRatio: 25, liveBase: true, platforms: ['天猫', '抖音', '1688'] },
+      export: {
+        hasExport: true,
+        exportRatio: 20,
+        mainMarkets: ['东南亚', '中东', '非洲'],
+      },
+      policies: [
+        {
+          title: '乐陵市调味品产业高质量发展规划',
+          level: 'county',
+          summary: '打造"中国调味品第一镇"，建设国家级调味品产业园区',
+        },
+      ],
+      status: {
+        officialTitles: ['中国调味品之都', '中国调味品第一镇'],
+        ranking: '全国调味品产业集群第一',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2024,
+        sources: ['乐陵市人民政府', '中国调味品协会'],
+      },
+    },
+    {
+      id: 'dezhou-ningjin-fitness',
+      name: '体育器材/健身器材产业',
+      city: '德州市',
+      cityPinyin: 'dezhou',
+      district: '宁津县',
+      coordinates: [116.80, 37.65],
+      scale: {
+        annualOutputValue: 80,
+        nationalMarketShare: 70,
+        year: 2024,
+      },
+      enterprises: [
+        { name: '山东迈宝赫', type: 'leading', description: '国内商用健身器材前三' },
+        { name: '山东宝德龙', type: 'key' },
+        { name: '山东大胡子健身', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '钢管/钢板→塑粉/油漆→电子元器件（跑步机马达/显示屏）',
+        midstream: '激光切割→焊接→喷涂→组装→检测',
+        downstream: '健身房/酒店/地产商集采→政府采购→电商零售→出口',
+      },
+      employmentScale: 3,
+      ecommerce: { onlineRatio: 30, platforms: ['天猫', '京东', '1688', '亚马逊'] },
+      export: {
+        hasExport: true,
+        exportRatio: 40,
+        mainMarkets: ['美国', '欧洲', '东南亚', '中东'],
+      },
+      policies: [
+        {
+          title: '宁津县健身器材产业发展规划',
+          level: 'county',
+          summary: '建设"中国健身器材之都"，完善检测认证等公共服务平台',
+        },
+      ],
+      status: {
+        officialTitles: ['中国健身器材之都'],
+        ranking: '全国商用健身器材产量占比超70%',
+      },
+      meta: {
+        confidence: 'medium',
+        dataYear: 2024,
+        sources: ['宁津县人民政府', '中国文教体育用品协会'],
+      },
+    },
+
+    // ======================== 聊城市 ========================
+    {
+      id: 'liaocheng-chiping-aluminum',
+      name: '铝精深加工产业',
+      city: '聊城市',
+      cityPinyin: 'liaocheng',
+      district: '茌平区',
+      coordinates: [116.26, 36.58],
+      scale: {
+        annualOutputValue: 400,
+        nationalMarketShare: 8,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '信发集团', type: 'leading', description: '中国最大民营电解铝企业之一' },
+        { name: '茌平华信铝业', type: 'key' },
+        { name: '茌平恒丰铝业', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '进口铝土矿→氧化铝→电解铝（信发自备电厂）',
+        midstream: '铝棒/铝锭→挤压/轧制→铝板带箔/铝型材',
+        downstream: '汽车轻量化→建筑门窗→食品包装→电子箔',
+      },
+      employmentScale: 4,
+      ecommerce: { onlineRatio: 5, platforms: [] },
+      export: { hasExport: true, exportRatio: 15, mainMarkets: ['东南亚', '欧洲'] },
+      policies: [
+        {
+          title: '聊城市铝产业高质量发展规划',
+          level: 'municipal',
+          summary: '延伸铝精深加工产业链，推动铝材从建筑型材向工业型材/汽车轻量化转型',
+        },
+      ],
+      status: {
+        officialTitles: ['中国铝业第一县'],
+        ranking: '全国县域电解铝产量领先',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['茌平区人民政府', '中国有色金属工业协会'],
+      },
+    },
+
+    // ======================== 济宁市 ========================
+    {
+      id: 'jining-qufu-cultural',
+      name: '文化旅游/文创产业',
+      city: '济宁市',
+      cityPinyin: 'jining',
+      district: '曲阜市',
+      coordinates: [116.99, 35.58],
+      scale: {
+        annualOutputValue: 150,
+        nationalMarketShare: 0,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '曲阜三孔文旅', type: 'leading', description: '三孔景区运营主体' },
+        { name: '曲阜儒家文化传媒', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '儒家文化IP/非遗技艺',
+        midstream: '文创产品设计→生产加工（拓片/竹简/印章/汉服等）',
+        downstream: '三孔景区门店→线上文创店→研学旅行→海外孔子学院',
+      },
+      employmentScale: 5,
+      ecommerce: { onlineRatio: 20, liveBase: true, platforms: ['淘宝', '抖音'] },
+      export: { hasExport: false },
+      policies: [
+        {
+          title: '曲阜市文化旅游产业发展规划',
+          level: 'county',
+          summary: '打造世界级儒家文化旅游目的地，推动文创产业化',
+        },
+      ],
+      status: {
+        officialTitles: ['国家级文化产业示范园区'],
+      },
+      meta: {
+        confidence: 'medium',
+        dataYear: 2023,
+        sources: ['曲阜市人民政府'],
+      },
+    },
+
+    // ======================== 东营市 ========================
+    {
+      id: 'dongying-petrochemical',
+      name: '石化/橡胶轮胎产业',
+      city: '东营市',
+      cityPinyin: 'dongying',
+      district: '广饶县/东营区',
+      coordinates: [118.45, 37.20],
+      scale: {
+        annualOutputValue: 1200,
+        annualOutput: '年产轮胎超1.8亿条',
+        nationalMarketShare: 30,
+        year: 2023,
+      },
+      enterprises: [
+        { name: '山东恒丰橡塑', type: 'leading', description: '中国最大全钢子午胎企业之一' },
+        { name: '山东万达宝通', type: 'key' },
+        { name: '兴源轮胎', type: 'key' },
+        { name: '永盛橡胶', type: 'key' },
+      ],
+      supplyChain: {
+        upstream: '合成橡胶/天然橡胶→炭黑→钢丝帘线→橡胶助剂',
+        midstream: '密炼→压延→成型→硫化→检测',
+        downstream: '替换胎市场→整车配套→出口欧美/东南亚/非洲',
+      },
+      employmentScale: 15,
+      ecommerce: { onlineRatio: 5, platforms: [] },
+      export: {
+        hasExport: true,
+        exportRatio: 50,
+        mainMarkets: ['美国', '欧洲', '东南亚', '非洲', '中东'],
+      },
+      policies: [
+        {
+          title: '东营市橡胶轮胎产业高质量发展规划',
+          level: 'municipal',
+          summary: '推动轮胎产业向高端化/绿色化转型，品牌化出海',
+        },
+      ],
+      status: {
+        officialTitles: ['中国橡胶轮胎之都', '全国最大橡胶轮胎生产基地'],
+        ranking: '全国轮胎产量占比约30%',
+      },
+      meta: {
+        confidence: 'high',
+        dataYear: 2023,
+        sources: ['东营市工信局', '中国橡胶工业协会', '广饶县人民政府'],
+      },
+    },
+  ],
+};
+
+// —— 自动聚合计数值 ——
+const cityMap = new Map(data.cities.map((c) => [c.name, c]));
+for (const cluster of data.clusters) {
+  const city = cityMap.get(cluster.city);
+  if (city) {
+    city.clusterCount++;
+    city.totalOutputValue += cluster.scale.annualOutputValue || 0;
+    if (!city.topIndustries.includes(cluster.name) && city.topIndustries.length < 5) {
+      city.topIndustries.push(cluster.name);
+    }
+  }
+}
+data.totalClusters = data.clusters.length;
+data.totalOutputValue = data.cities.reduce((s, c) => s + c.totalOutputValue, 0);
+data.totalEmployment = data.clusters.reduce((s, c) => s + c.employmentScale, 0);
+
+export default data;
