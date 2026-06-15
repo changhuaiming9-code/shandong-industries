@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import Layout from './components/Layout';
 import MapPage from './pages/MapPage';
 import SearchPage from './pages/SearchPage';
@@ -7,7 +7,7 @@ import IndustryDetail from './pages/IndustryDetail';
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<MapPage />} />
@@ -16,6 +16,6 @@ export default function App() {
           <Route path="/industry/:id" element={<IndustryDetail />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
